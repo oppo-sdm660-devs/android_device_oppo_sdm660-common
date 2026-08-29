@@ -140,7 +140,6 @@ cc_library_shared {
         "-DHAL3",
         "-DHAS_MULTIMEDIA_HINTS",
         "-DUSE_CAMERA_METABUFFER_UTILS",
-        "-DUSE_DISPLAY_SERVICE",
         "-DUSE_VENDOR_PROP",
         "-DVIDEO_EXPLICIT_UBWC",
         "-DSUPPORT_POWER_HINT_XML",
@@ -151,7 +150,6 @@ cc_library_shared {
         "media_plugin_headers",
     ],
     shared_libs: [
-        "android.frameworks.displayservice@1.0",
         "android.frameworks.sensorservice@1.0",
         "android.hardware.sensors@1.0",
         "android.hidl.base@1.0",
