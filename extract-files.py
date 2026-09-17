@@ -27,6 +27,8 @@ namespace_imports = [
     'device/oppo/sdm660-common',
     'hardware/qcom-caf/sdm660',
     'hardware/qcom-caf/wlan',
+    'vendor/qcom/opensource/commonsys-intf/display',
+    'vendor/qcom/opensource/commonsys/display',
     'vendor/qcom/opensource/dataservices',
     'vendor/qcom/opensource/display',
 ]
@@ -40,7 +42,9 @@ lib_fixups: lib_fixups_user_type = {
     **lib_fixups,
     (
         'com.qualcomm.qti.dpm.api@1.0',
+        'libmmosal',
         'vendor.qti.hardware.fm@1.0',
+        'vendor.qti.hardware.wifidisplaysession@1.0',
         'vendor.qti.imsrtpservice@3.0.so',
     ): lib_fixup_vendor_suffix,
 }
@@ -113,8 +117,15 @@ blob_fixups: blob_fixups_user_type = {
         'system_ext/lib64/lib-imsvideocodec.so'
     ): blob_fixup()
         .add_needed('libgui_shim.so'),
+    'system/framework/WfdCommon.jar': blob_fixup()
+        .apktool_patch('blob-patches/WfdCommon.patch'),
+    'system_ext/lib64/libwfdservice.so': blob_fixup()
+        .replace_needed('android.media.audio.common.types-V4-cpp.so', 'android.media.audio.common.types-V5-cpp.so'),
     'vendor/bin/pm-service': blob_fixup()
         .replace_needed('libutils.so', 'libutils-v33.so'),
+    'vendor/etc/wfdconfig.xml': blob_fixup()
+        .regex_replace('<AudioStreamInSuspend>0</AudioStreamInSuspend>', '<AudioStreamInSuspend>1</AudioStreamInSuspend>')
+        .regex_replace('<HID>0</HID>', '<HID>1</HID>'),
     (
         'vendor/lib/libarcsoft_dualcam_bokeh_api.so',
         'vendor/lib/libarcsoft_dualcam_refocus_left.so',
