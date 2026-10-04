@@ -79,10 +79,6 @@ PRODUCT_PACKAGES += \
     libmmjpeg_interface \
     libqomx_core
 
-# Configstore
-PRODUCT_PACKAGES += \
-    disable_configstore
-
 # Display
 PRODUCT_PACKAGES += \
     android.hardware.graphics.mapper@3.0-impl-qti-display \
