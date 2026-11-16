@@ -299,4 +299,7 @@
     <string-array name="config_biometric_sensors" translatable="false">
         <item>0:2:15</item> <!-- ID0:Fingerprint:Strong -->
     </string-array>
+
+    <!-- Avoid high performance window transitions on Adreno 512. -->
+    <bool name="config_deviceSupportsHighPerfTransitions">false</bool>
 </resources>
