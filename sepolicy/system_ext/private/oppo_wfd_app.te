@@ -1,0 +1,19 @@
+# SPDX-FileCopyrightText: 2026 The LineageOS Project
+# SPDX-License-Identifier: Apache-2.0
+
+type oppo_wfd_app, domain, coredomain;
+app_domain(oppo_wfd_app)
+net_domain(oppo_wfd_app)
+
+# The platform-signed WfdService APK starts the native service on demand.
+set_prop(oppo_wfd_app, wfd_service_prop)
+binder_call(oppo_wfd_app, wfdservice)
+binder_call(wfdservice, oppo_wfd_app)
+allow oppo_wfd_app {
+    app_api_service
+    audioserver_service
+    mediadrmserver_service
+    mediametrics_service
+    mediaserver_service
+    wfdservice_service
+}:service_manager find;

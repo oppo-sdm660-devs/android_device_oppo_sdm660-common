@@ -1,0 +1,19 @@
+# SPDX-FileCopyrightText: 2026 The LineageOS Project
+# SPDX-License-Identifier: Apache-2.0
+
+type vendor_wfdvndservice, domain;
+type vendor_wfdvndservice_exec, exec_type, vendor_file_type, file_type;
+type vendor_wfdhdcpvndservice_service, vndservice_manager_type;
+
+init_daemon_domain(vendor_wfdvndservice)
+net_domain(vendor_wfdvndservice)
+vndbinder_use(vendor_wfdvndservice)
+add_service(vendor_wfdvndservice, vendor_wfdhdcpvndservice_service)
+
+# HDCP sessions use the secure world and display composer.
+hal_client_domain(vendor_wfdvndservice, hal_graphics_composer)
+r_dir_file(vendor_wfdvndservice, firmware_file)
+allow vendor_wfdvndservice tee_device:chr_file rw_file_perms;
+allow vendor_wfdvndservice qce_device:chr_file rw_file_perms;
+allow vendor_wfdvndservice ion_device:chr_file r_file_perms;
+allow vendor_wfdvndservice qdisplay_service:service_manager find;

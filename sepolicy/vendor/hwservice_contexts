@@ -4,3 +4,8 @@
 
 vendor.oppo.hardware.biometrics.fingerprint::IBiometricsFingerprint  u:object_r:hal_fingerprint_hwservice:s0
 android.frameworks.fingerprintservice::IFingerprintHalService  u:object_r:hal_fingerprint_hwservice:s0
+
+vendor.qti.hardware.wifidisplaysession::IWifiDisplaySession            u:object_r:wifidisplayhalservice_hwservice:s0
+vendor.qti.hardware.wifidisplaysession::IWifiDisplaySessionAudioTrack  u:object_r:wifidisplayhalservice_hwservice:s0
+vendor.qti.hardware.wifidisplaysession::IWifiDisplaySessionImageTrack  u:object_r:wifidisplayhalservice_hwservice:s0
+vendor.qti.hardware.wifidisplaysession::IWifiDisplaySessionVideoTrack  u:object_r:wifidisplayhalservice_hwservice:s0

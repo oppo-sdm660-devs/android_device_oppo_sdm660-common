@@ -2,4 +2,4 @@
 # SPDX-License-Identifier: Apache-2.0
 #
 
-# No vendor binder services registered.
+wfdhdcpvndservice    u:object_r:vendor_wfdhdcpvndservice_service:s0

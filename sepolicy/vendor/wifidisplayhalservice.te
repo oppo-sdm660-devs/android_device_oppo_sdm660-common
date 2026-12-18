@@ -1,0 +1,18 @@
+# SPDX-FileCopyrightText: 2026 The LineageOS Project
+# SPDX-License-Identifier: Apache-2.0
+
+# The session HAL captures audio and drives the V4L2 encoder on the vendor side.
+hal_client_domain(wifidisplayhalservice_qti, hal_graphics_allocator)
+hal_client_domain(wifidisplayhalservice_qti, hal_graphics_composer)
+allow wifidisplayhalservice_qti audio_device:chr_file rw_file_perms;
+allow wifidisplayhalservice_qti audio_device:dir r_dir_perms;
+allow wifidisplayhalservice_qti video_device:chr_file rw_file_perms;
+allow wifidisplayhalservice_qti uhid_device:chr_file rw_file_perms;
+r_dir_file(wifidisplayhalservice_qti, proc_asound)
+get_prop(wifidisplayhalservice_qti, vendor_video_prop)
+
+# Select the P2P interface and query its link settings.
+allow wifidisplayhalservice_qti self:capability net_raw;
+allow wifidisplayhalservice_qti self:netlink_generic_socket create_socket_perms_no_ioctl;
+allow wifidisplayhalservice_qti self:udp_socket ioctl;
+allowxperm wifidisplayhalservice_qti self:udp_socket ioctl priv_sock_ioctls;
