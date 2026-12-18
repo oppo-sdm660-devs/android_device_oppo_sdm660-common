@@ -162,7 +162,6 @@ PRODUCT_PACKAGES += \
     CarrierConfigOverlayCommon \
     FrameworkResOverlayCommon \
     LineageSdkResOverlayCommon \
-    SettingsOverlayCommon \
     SettingsProviderOverlayCommon \
     TelephonyOverlayCommon \
     WifiOverlayCommon
